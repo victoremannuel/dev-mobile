@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { FlatList, Image, Pressable, ScrollView, Text, View } from "react-native";
 import { Button, Field, State, styles } from "../components/ui";
-import { getMany, request } from "../services/api";
+import { getEpisodes, getMany, request } from "../services/api";
 
 function useData(load, dependencies) {
   const [data, setData] = useState(null);
@@ -55,7 +55,7 @@ export function Location({ route, navigation }) {
 
 export function Episodes({ route, navigation }) {
   const { urls } = route.params;
-  const state = useData((signal) => getMany("episode", urls, signal), [urls]);
+  const state = useData((signal) => getEpisodes(urls, signal), [urls]);
   if (state.loading || state.error) return <View style={styles.screen}><State {...state} /></View>;
   return <FlatList style={styles.screen} contentContainerStyle={{ padding: 16, flexGrow: 1 }} data={state.data} keyExtractor={(item) => String(item.id)} ListEmptyComponent={<State empty="Nenhum episódio encontrado." />} renderItem={({ item }) => <View style={styles.card}><Text style={styles.title}>{item.name}</Text><Field label="Data de exibição" value={item.air_date} /><Field label="Episódio" value={item.episode} /><View style={{ marginTop: 12 }}><Button title="Personagens" onPress={() => navigation.push("RelatedCharacters", { urls: item.characters, title: `Personagens: ${item.episode}` })} /></View></View>} />;
 }

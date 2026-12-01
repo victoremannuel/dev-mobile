@@ -1,3 +1,6 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import episodeCacheCore from "./episodeCacheCore";
+
 const BASE = "https://rickandmortyapi.com/api";
 
 export async function request(url, signal) {
@@ -21,6 +24,7 @@ export function charactersUrl(name) {
 }
 
 export async function getMany(type, urls, signal) {
+  if (type === "episode") return getEpisodesCached(urls, signal);
   const ids = [...new Set(urls.map((url) => url.split("/").pop()).filter((id) => /^\d+$/.test(id)))];
   const results = [];
   for (let i = 0; i < ids.length; i += 40) {
@@ -28,4 +32,12 @@ export async function getMany(type, urls, signal) {
     results.push(...(Array.isArray(data) ? data : [data]));
   }
   return results;
+}
+
+function getEpisodesCached(urls, signal) {
+  return episodeCacheCore.getEpisodesCached(urls, {
+    storage: AsyncStorage,
+    signal,
+    fetchEpisode: (url, requestSignal) => request(url, requestSignal),
+  });
 }
