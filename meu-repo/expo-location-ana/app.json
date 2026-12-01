@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Localizacao Expo",
+    "slug": "expo-location-ana",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": { "supportsTablet": true },
+    "android": { "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"] },
+    "web": { "bundler": "metro" }
+  }
+}
